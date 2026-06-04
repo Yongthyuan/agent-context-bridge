@@ -1,0 +1,52 @@
+name: Bug report
+description: Report a reproducible problem in Agent Context Bridge.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Do not paste full raw transcripts, secrets, keys, or sync bundle contents.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What went wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction
+      description: Minimal steps or commands that reproduce the problem.
+      placeholder: |
+        1. Run `bridge ...`
+        2. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include OS/WSL, Node.js version, install method, and involved agents.
+      placeholder: |
+        OS:
+        WSL:
+        Node:
+        Install method:
+        Source agent:
+        Target agent:
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized output
+      description: Include bounded, redacted output only.
+      render: text

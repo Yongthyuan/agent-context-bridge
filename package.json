@@ -1,7 +1,7 @@
 {
   "name": "agent-context-bridge",
   "version": "1.0.0",
-  "description": "Local-first context bridge and CC Switch installable handoff MCP integration.",
+  "description": "Local-first context bridge and CC Switch installable MCP handoff integration for coding agents.",
   "type": "module",
   "author": "Yongthyuan",
   "license": "MIT",
@@ -18,7 +18,10 @@
     "mcp",
     "claude-code",
     "codex",
-    "agent-context"
+    "agent-context",
+    "agent-handoff",
+    "coding-agents",
+    "context-bridge"
   ],
   "files": [
     "src",
@@ -26,7 +29,11 @@
     "mcp",
     "cc-switch",
     "README.md",
-    "AGENTS.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "SUPPORT.md",
     "package.json"
   ],
   "bin": {

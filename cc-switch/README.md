@@ -1,6 +1,6 @@
 # CC Switch Install Pack
 
-Yongthyuan Edition: this install pack is published and watermarked by `@Yongthyuan`.
+Yongthyuan Edition: this install pack is maintained by `@Yongthyuan`.
 
 This directory packages Agent Context Bridge as a CC Switch installable enhancement. It does not modify CC Switch internals and does not write `~/.cc-switch/cc-switch.db`.
 

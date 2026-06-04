@@ -1,52 +1,56 @@
 # Agent Context Bridge
 
-**Yongthyuan Edition**: published and watermarked by [@Yongthyuan](https://github.com/Yongthyuan).
+[![CI](https://github.com/Yongthyuan/agent-context-bridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Yongthyuan/agent-context-bridge/actions/workflows/ci.yml)
+[![Node.js >=24](https://img.shields.io/badge/node-%3E%3D24-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CC Switch](https://img.shields.io/badge/CC%20Switch-installable-3451b2)](https://yongthyuan.github.io/agent-context-bridge/cc-switch/install.html)
+
+Maintained by [@Yongthyuan](https://github.com/Yongthyuan).
 
 Agent Context Bridge is a local-first bridge for moving useful context between coding agents. It indexes nearby agent sessions, normalizes them into a shared event model, and creates concise handoff packets that another agent can continue from without pasting full raw transcripts.
 
-It is designed to extend CC Switch as an installable Skill + MCP server. CC Switch keeps switching agents; Agent Context Bridge adds session discovery, evidence-backed handoff packets, timeline/search, policy checks, and local audit/sync helpers.
+It is designed to extend CC Switch as an installable Skill + MCP server. CC Switch keeps switching agents; Agent Context Bridge adds session discovery, evidence-backed handoff packets, timeline/search, policy checks, local audit helpers, and encrypted local-directory sync helpers.
 
-## What It Does
+## Project Status
+
+- Current release line: `1.0.0`.
+- Runtime: Node.js `>=24`, Linux/WSL-first.
+- Distribution: GitHub install through `npx -y github:Yongthyuan/agent-context-bridge`.
+- Safety posture: local-first, default-deny for remote sync and native writes.
+- Scope boundary: the bridge creates continuation context; it does not claim native lossless resume between different agent products.
+
+## Features
 
 - Detects Claude Code, Codex, Gemini CLI, opencode, Cursor, and Aider session files.
 - Builds a normalized project timeline with raw evidence references.
 - Creates target-specific continuation prompts for agent handoff.
 - Exposes the same bridge through CLI commands, MCP tools, and a small local browser UI.
 - Provides CC Switch deep links for one-click Skill and MCP installation.
-- Keeps runtime state under the current project in `.agent-bridge/`.
-- Defaults to local-only behavior and does not mutate native agent history.
+- Stores runtime state under the current project in `.agent-bridge/`.
+- Avoids modifying native agent session stores by default.
 
-## Install With CC Switch
+## Install
 
-Host this repository on GitHub Pages, then open:
+### CC Switch
+
+Open the hosted installer:
 
 ```text
 https://yongthyuan.github.io/agent-context-bridge/cc-switch/install.html
 ```
 
-The install page generates two CC Switch deep links:
+The page generates two CC Switch deep links:
 
 - Skill import: installs the bridge usage instructions.
 - MCP import: adds the bridge MCP server command.
 
-The MCP template runs:
+The generated MCP command uses:
 
 ```bash
 npx -y github:Yongthyuan/agent-context-bridge bridge-mcp
 ```
 
-Users only need Node.js `>=24` and access to the GitHub repository.
-
-The install pack lives in:
-
-```text
-skills/agent-context-bridge/SKILL.md
-mcp/cc-switch.mcp.json
-cc-switch/install.html
-cc-switch/README.md
-```
-
-## Manual Setup
+### CLI
 
 Install directly from GitHub:
 
@@ -54,13 +58,13 @@ Install directly from GitHub:
 npm install -g github:Yongthyuan/agent-context-bridge
 ```
 
-Then initialize bridge storage in a project:
+Initialize bridge storage in a project:
 
 ```bash
 bridge detect
 ```
 
-This creates `.agent-bridge/` and writes default registry mappings. The first run is intentionally lightweight: it scans known session roots, creates local state, and does not copy full native histories.
+The first run is lightweight: it scans known session roots, creates project-local state, and does not copy full native histories.
 
 ## Quick Start
 
@@ -98,7 +102,29 @@ Start the local UI:
 bridge ui start --host 127.0.0.1 --port 0
 ```
 
-## Command Groups
+## Supported Agents
+
+| Agent | Aliases | Session handling |
+| --- | --- | --- |
+| Claude Code | `claude`, `claude_code` | JSONL session detection and handoff rendering |
+| Codex | `codex` | JSONL session detection and handoff rendering |
+| Gemini CLI | `gemini`, `gemini_cli` | JSONL-style adapter and shell mapping |
+| opencode | `opencode` | JSONL-style adapter and shell mapping |
+| Cursor | `cursor` | JSONL-style adapter and terminal mapping |
+| Aider | `aider` | Markdown session adapter and shell mapping |
+
+Built-in registry packs:
+
+```text
+core
+gemini-cli
+opencode
+cursor
+aider
+protocol-core
+```
+
+## Command Reference
 
 Core handoff:
 
@@ -144,23 +170,6 @@ bridge remote pull --from <bundle> --key-env <ENV> [--agent <agent>] --yes
 bridge collab start --agents codex,claude --mode single_driver [--owner <agent>] [--phase <phase>]
 bridge collab status
 bridge collab turn --owner <agent> --phase <phase> [--actor <agent>] [--summary <text>]
-```
-
-Supported agent aliases:
-
-```text
-claude, claude_code, codex, gemini, gemini_cli, opencode, cursor, aider
-```
-
-Built-in registry packs:
-
-```text
-core
-gemini-cli
-opencode
-cursor
-aider
-protocol-core
 ```
 
 ## MCP Tools
@@ -231,24 +240,20 @@ Remote sync is disabled by policy by default. Push/pull require an enabled polic
 
 ## Development
 
-This is a TypeScript ESM project for Node.js `>=24`.
+```bash
+npm ci
+npm test
+npm run typecheck
+npm pack --dry-run
+```
 
-In this WSL workspace, run verification through the local conda environment:
+In this WSL workspace, the verified commands are:
 
 ```bash
 node --test tests/**/*.test.ts
 node node_modules/typescript/bin/tsc --noEmit
 ```
 
-Common scripts:
-
-```bash
-npm test
-npm run test:unit
-npm run test:scenario
-npm run typecheck
-npm run dev -- agents list
-npm run mcp:dev
-```
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution workflow, [SECURITY.md](SECURITY.md) for vulnerability reporting, and [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 Do not commit `.agent-bridge/`, raw transcripts, remote sync bundles, keys, logs, or generated exports.
