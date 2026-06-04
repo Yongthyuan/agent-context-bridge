@@ -1,5 +1,7 @@
 # CC Switch Install Pack
 
+Yongthyuan Edition: this install pack is published and watermarked by `@Yongthyuan`.
+
 This directory packages Agent Context Bridge as a CC Switch installable enhancement. It does not modify CC Switch internals and does not write `~/.cc-switch/cc-switch.db`.
 
 ## What It Installs
@@ -10,18 +12,18 @@ This directory packages Agent Context Bridge as a CC Switch installable enhancem
 
 ## Install From GitHub
 
-This repository is published as `OWNER/agent-context-bridge`.
+This repository is published as `Yongthyuan/agent-context-bridge`.
 
 Open the installer page:
 
 ```text
-https://OWNER.github.io/agent-context-bridge/cc-switch/install.html
+https://yongthyuan.github.io/agent-context-bridge/cc-switch/install.html
 ```
 
 Skill import deep link:
 
 ```text
-ccswitch://v1/import?resource=skill&repo=OWNER/agent-context-bridge&branch=main&skills_path=skills&directory=agent-context-bridge
+ccswitch://v1/import?resource=skill&repo=Yongthyuan/agent-context-bridge&branch=main&skills_path=skills&directory=agent-context-bridge
 ```
 
 MCP import deep links require a Base64 JSON config. Open `cc-switch/install.html`, enter your repository slug, and copy the generated MCP import link.
@@ -35,7 +37,7 @@ The generated MCP config has this shape:
       "command": "npx",
       "args": [
         "-y",
-        "github:OWNER/agent-context-bridge",
+        "github:Yongthyuan/agent-context-bridge",
         "bridge-mcp"
       ],
       "env": {}

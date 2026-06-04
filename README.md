@@ -1,5 +1,7 @@
 # Agent Context Bridge
 
+**Yongthyuan Edition**: published and watermarked by [@Yongthyuan](https://github.com/Yongthyuan).
+
 Agent Context Bridge is a local-first bridge for moving useful context between coding agents. It indexes nearby agent sessions, normalizes them into a shared event model, and creates concise handoff packets that another agent can continue from without pasting full raw transcripts.
 
 It is designed to extend CC Switch as an installable Skill + MCP server. CC Switch keeps switching agents; Agent Context Bridge adds session discovery, evidence-backed handoff packets, timeline/search, policy checks, and local audit/sync helpers.
@@ -19,7 +21,7 @@ It is designed to extend CC Switch as an installable Skill + MCP server. CC Swit
 Host this repository on GitHub Pages, then open:
 
 ```text
-https://<owner>.github.io/agent-context-bridge/cc-switch/install.html
+https://yongthyuan.github.io/agent-context-bridge/cc-switch/install.html
 ```
 
 The install page generates two CC Switch deep links:
@@ -30,7 +32,7 @@ The install page generates two CC Switch deep links:
 The MCP template runs:
 
 ```bash
-npx -y github:<owner>/agent-context-bridge bridge-mcp
+npx -y github:Yongthyuan/agent-context-bridge bridge-mcp
 ```
 
 Users only need Node.js `>=24` and access to the GitHub repository.
@@ -49,7 +51,7 @@ cc-switch/README.md
 Install directly from GitHub:
 
 ```bash
-npm install -g github:<owner>/agent-context-bridge
+npm install -g github:Yongthyuan/agent-context-bridge
 ```
 
 Then initialize bridge storage in a project:

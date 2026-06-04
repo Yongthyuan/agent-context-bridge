@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "github:OWNER/agent-context-bridge",
+        "github:Yongthyuan/agent-context-bridge",
         "bridge-mcp"
       ],
       "env": {}

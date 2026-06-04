@@ -5,6 +5,8 @@ description: Continue CC Switch-managed Claude Code, Codex, Gemini CLI, opencode
 
 # Agent Context Bridge
 
+Yongthyuan Edition: this CC Switch bridge skill is published by `@Yongthyuan`.
+
 Use this skill when the user wants to continue work from one CC Switch-managed coding agent session in another agent, inspect local session context, or produce a concise continuation prompt without copying a full raw transcript.
 
 ## Requirements
@@ -31,4 +33,3 @@ Use this skill when the user wants to continue work from one CC Switch-managed c
 ## Safety
 
 Do not ask the user to paste full transcripts. Do not write to CC Switch's database or settings. Treat `.agent-bridge/` as local runtime state and keep raw evidence references instead of embedding complete session logs.
-

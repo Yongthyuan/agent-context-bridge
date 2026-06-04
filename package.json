@@ -3,7 +3,16 @@
   "version": "1.0.0",
   "description": "Local-first context bridge and CC Switch installable handoff MCP integration.",
   "type": "module",
+  "author": "Yongthyuan",
   "license": "MIT",
+  "homepage": "https://yongthyuan.github.io/agent-context-bridge/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yongthyuan/agent-context-bridge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Yongthyuan/agent-context-bridge/issues"
+  },
   "keywords": [
     "cc-switch",
     "mcp",

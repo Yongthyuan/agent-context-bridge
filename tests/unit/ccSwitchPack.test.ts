@@ -6,12 +6,18 @@ import { test } from "node:test";
 test("package metadata can be installed from a public GitHub repository", async () => {
   const packageJson = JSON.parse(await readFile("package.json", "utf8")) as {
     private?: boolean;
+    author?: string;
     bin?: Record<string, string>;
     files?: string[];
     engines?: { node?: string };
+    homepage?: string;
+    repository?: { url?: string };
   };
 
   assert.notEqual(packageJson.private, true);
+  assert.equal(packageJson.author, "Yongthyuan");
+  assert.equal(packageJson.homepage, "https://yongthyuan.github.io/agent-context-bridge/");
+  assert.equal(packageJson.repository?.url, "git+https://github.com/Yongthyuan/agent-context-bridge.git");
   assert.equal(packageJson.bin?.bridge, "./src/cli.ts");
   assert.equal(packageJson.bin?.["bridge-mcp"], "./src/mcpServer.ts");
   assert.equal(packageJson.engines?.node, ">=24");
@@ -43,6 +49,8 @@ test("cc-switch install pack includes skill, mcp template, deeplink page, and us
   assert.match(installPage, /resource=skill/);
   assert.match(installPage, /resource=mcp/);
   assert.match(installPage, /github:/);
+  assert.match(installPage, /Yongthyuan Edition/);
   assert.match(installDocs, /ccswitch:\/\/v1\/import/);
-  assert.match(installDocs, /OWNER\/agent-context-bridge/);
+  assert.match(installDocs, /Yongthyuan\/agent-context-bridge/);
+  assert.match(skill, /@Yongthyuan/);
 });
