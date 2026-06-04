@@ -63,9 +63,9 @@ test("MCP facade exposes concise session, handoff, raw, and sync responses", asy
   assert.ok(search.results.some((result) => result.snippet.includes("npm test")));
 
   const packs = await bridge_list_registry_packs(context);
-  assert.ok(packs.packs.some((pack) => pack.id === "v2-gemini"));
+  assert.ok(packs.packs.some((pack) => pack.id === "gemini-cli"));
 
-  const validation = await bridge_validate_registry_pack({ ...context, pack: "v2-gemini" });
+  const validation = await bridge_validate_registry_pack({ ...context, pack: "gemini-cli" });
   assert.equal(validation.valid, true);
 
   const hookStatus = await bridge_get_hook_status({ ...context, agent: "claude" });
@@ -78,7 +78,7 @@ test("MCP facade exposes concise session, handoff, raw, and sync responses", asy
   assert.match(memory.path, /project-memory\.json$/);
 
   const descriptor = await bridge_get_protocol_descriptor(context);
-  assert.equal(descriptor.protocol_version, "3.0");
+  assert.equal(descriptor.protocol_version, "1.0");
 
   const negotiation = await bridge_negotiate_protocol({ ...context, from: "codex", to: "claude" });
   assert.equal(negotiation.target_agent, "claude_code");
@@ -94,5 +94,5 @@ test("MCP facade exposes concise session, handoff, raw, and sync responses", asy
   assert.equal(remote.enabled, false);
 
   const collab = await bridge_get_collab_status(context);
-  assert.equal(collab.schema_version, "3.0");
+  assert.equal(collab.schema_version, "1.0");
 });

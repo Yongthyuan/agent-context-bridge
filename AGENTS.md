@@ -5,7 +5,7 @@
 This is a TypeScript ESM project for a local-first agent context bridge. Source code lives in `src/`, organized by responsibility:
 
 - `src/adapters/`, `src/agents/`, and `src/renderers/` handle agent integrations and output formats.
-- `src/protocol/`, `src/policy/`, `src/registry/`, `src/team/`, `src/remote/`, and `src/collab/` contain V3 coordination features.
+- `src/protocol/`, `src/policy/`, `src/registry/`, `src/team/`, `src/remote/`, and `src/collab/` contain coordination features.
 - `src/ui/assets/` contains the small browser UI.
 - `tests/unit/` contains focused module tests, `tests/scenario/` contains CLI/MCP scenarios, and `tests/fixtures/` stores sample agent transcripts.
 - `.agent-bridge/` is project-local runtime state and should not be committed.

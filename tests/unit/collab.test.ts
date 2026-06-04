@@ -15,7 +15,7 @@ test("collaboration session starts with participants owner and phase", async () 
     phase: "implementation",
   });
 
-  assert.equal(session.schema_version, "3.0");
+  assert.equal(session.schema_version, "1.0");
   assert.deepEqual(session.participants, ["codex", "claude_code"]);
   assert.equal(session.owner, "codex");
   assert.equal(session.phase, "implementation");

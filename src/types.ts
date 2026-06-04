@@ -90,7 +90,7 @@ export interface BridgeConfig {
 export type PolicyAction = "remote.push" | "remote.pull" | "native.write" | "raw.full" | "raw.excerpt" | "collab.turn";
 
 export interface BridgePolicy {
-  schema_version: "3.0";
+  schema_version: "1.0";
   remote_sync: {
     enabled: boolean;
     allowed_agents: AgentId[];

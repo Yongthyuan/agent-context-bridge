@@ -2,6 +2,7 @@ import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import { defaultMappings } from "../registry.ts";
+import { PROTOCOL_VERSION } from "../protocol/schema.ts";
 import type { AgentId, CapabilityMapping, CanonicalOp, TargetAgentId } from "../types.ts";
 
 export interface RegistryPack {
@@ -9,7 +10,7 @@ export interface RegistryPack {
   id: string;
   display_name: string;
   description?: string;
-  registry_version?: "1.0" | "2.0" | "3.0";
+  registry_version?: typeof PROTOCOL_VERSION;
   compatible_protocols?: string[];
   mappings: CapabilityMapping[];
 }
@@ -31,7 +32,7 @@ export interface RegistryNegotiationInput {
 }
 
 export interface RegistryNegotiationReport {
-  protocol_version: "3.0";
+  protocol_version: typeof PROTOCOL_VERSION;
   source_agent: AgentId;
   target_agent: TargetAgentId;
   compatible_packs: Array<{
@@ -65,16 +66,16 @@ export function listBuiltInRegistryPacks(): RegistryPack[] {
   return [
     {
       schema_version: "1.0",
-      id: "core-v1",
-      display_name: "Core V1 Claude/Codex mappings",
+      id: "core",
+      display_name: "Core Claude/Codex mappings",
       description: "Default Claude Code and Codex bridge mappings.",
       mappings: defaultMappings(),
     },
-    pack("v2-gemini", "V2 Gemini CLI mappings", "gemini_cli", "Gemini CLI", "run_shell_command"),
-    pack("v2-opencode", "V2 opencode mappings", "opencode", "opencode", "shell"),
-    pack("v2-cursor", "V2 Cursor mappings", "cursor", "Cursor", "terminal"),
-    pack("v2-aider", "V2 Aider mappings", "aider", "Aider", "shell"),
-    v3ProtocolPack(),
+    pack("gemini-cli", "Gemini CLI mappings", "gemini_cli", "Gemini CLI", "run_shell_command"),
+    pack("opencode", "opencode mappings", "opencode", "opencode", "shell"),
+    pack("cursor", "Cursor mappings", "cursor", "Cursor", "terminal"),
+    pack("aider", "Aider mappings", "aider", "Aider", "shell"),
+    protocolCorePack(),
   ];
 }
 
@@ -94,8 +95,8 @@ export function validateRegistryPack(value: unknown): RegistryValidationResult {
     return { valid: false, errors };
   }
 
-  if (packRecord.registry_version !== undefined && !["1.0", "2.0", "3.0"].includes(String(packRecord.registry_version))) {
-    errors.push("registry_version must be 1.0, 2.0, or 3.0");
+  if (packRecord.registry_version !== undefined && packRecord.registry_version !== PROTOCOL_VERSION) {
+    errors.push("registry_version must be 1.0");
   }
   if (
     packRecord.compatible_protocols !== undefined &&
@@ -159,21 +160,21 @@ export function registryPackById(packId: string): RegistryPack {
 }
 
 export function negotiateRegistryPacks(input: RegistryNegotiationInput): RegistryNegotiationReport {
-  const compatiblePacks = input.packs.filter((pack) => (pack.compatible_protocols ?? ["1.0"]).includes("3.0"));
-  const fallbackPacks = input.packs.filter((pack) => !(pack.compatible_protocols ?? ["1.0"]).includes("3.0"));
+  const compatiblePacks = input.packs.filter((pack) => (pack.compatible_protocols ?? [PROTOCOL_VERSION]).includes(PROTOCOL_VERSION));
+  const fallbackPacks = input.packs.filter((pack) => !(pack.compatible_protocols ?? [PROTOCOL_VERSION]).includes(PROTOCOL_VERSION));
   const allUsablePacks = [...compatiblePacks, ...fallbackPacks];
   const mappings = allUsablePacks.flatMap((pack) =>
     pack.mappings.filter((mapping) => mapping.source_agent === input.sourceAgent && mapping.target_agent === input.targetAgent),
   );
 
   return {
-    protocol_version: "3.0",
+    protocol_version: PROTOCOL_VERSION,
     source_agent: input.sourceAgent,
     target_agent: input.targetAgent,
     compatible_packs: compatiblePacks.map((pack) => ({
       id: pack.id,
-      registry_version: pack.registry_version ?? "1.0",
-      compatible_protocols: pack.compatible_protocols ?? ["1.0"],
+      registry_version: pack.registry_version ?? PROTOCOL_VERSION,
+      compatible_protocols: pack.compatible_protocols ?? [PROTOCOL_VERSION],
     })),
     mappings,
     gaps: mappings.length ? [] : [`No mappings from ${input.sourceAgent} to ${input.targetAgent}`],
@@ -196,9 +197,9 @@ function pack(id: string, displayName: string, targetAgent: AgentId, targetDispl
     schema_version: "1.0",
     id,
     display_name: displayName,
-    registry_version: "2.0",
-    compatible_protocols: ["2.0", "3.0"],
-    description: `Mappings between V1 agents and ${targetDisplayName}.`,
+    registry_version: PROTOCOL_VERSION,
+    compatible_protocols: [PROTOCOL_VERSION],
+    description: `Mappings between Claude/Codex and ${targetDisplayName}.`,
     mappings: [
       mapping("claude_code", "Bash", "shell.exec", targetAgent, shellEquivalent, "semantic", "partial", "low", `Claude Bash maps to ${targetDisplayName} shell execution.`),
       mapping("claude_code", "Read", "file.read", targetAgent, "read file", "semantic", "partial", "low", `Claude Read maps to ${targetDisplayName} file inspection.`),
@@ -209,14 +210,14 @@ function pack(id: string, displayName: string, targetAgent: AgentId, targetDispl
   };
 }
 
-function v3ProtocolPack(): RegistryPack {
+function protocolCorePack(): RegistryPack {
   return {
     schema_version: "1.0",
-    id: "v3-protocol",
-    display_name: "V3 protocol compatibility mappings",
-    registry_version: "3.0",
-    compatible_protocols: ["3.0"],
-    description: "Protocol-level compatibility mappings used for V3 negotiation reports.",
+    id: "protocol-core",
+    display_name: "Protocol compatibility mappings",
+    registry_version: PROTOCOL_VERSION,
+    compatible_protocols: [PROTOCOL_VERSION],
+    description: "Protocol-level compatibility mappings used for negotiation reports.",
     mappings: [
       ...defaultMappings(),
       mapping("codex", "mcp.call", "mcp.call", "claude_code", "MCP call", "unknown", "partial", "medium", "Codex MCP calls require target MCP availability in Claude Code."),

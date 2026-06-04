@@ -64,7 +64,7 @@ test("Aider adapter detects Markdown sessions and maps tool sections", async () 
   assert.equal(events[5].raw_ref?.line_start, 25);
 });
 
-test("V2 JSONL adapters preserve malformed JSONL lines as raw-ref evidence", async () => {
+test("JSONL adapters preserve malformed JSONL lines as raw-ref evidence", async () => {
   const root = await mkdtemp(path.join(tmpdir(), "gemini-malformed-root-"));
   const nativePath = path.join(root, "malformed-gemini.jsonl");
   await writeFile(

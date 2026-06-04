@@ -23,7 +23,7 @@ export async function loadBridgeConfig(options: LoadBridgeConfigOptions): Promis
   const overrides = configPath ? (JSON.parse(await readFile(configPath, "utf8")) as Partial<BridgeConfig>) : {};
 
   if (overrides.platform !== undefined && overrides.platform !== "linux-wsl") {
-    throw new Error('V1 only supports platform "linux-wsl"');
+    throw new Error('Agent Context Bridge only supports platform "linux-wsl"');
   }
 
   const merged = await validateBridgeConfig(mergeBridgeConfig(defaultBridgeConfig(projectRoot), overrides));
@@ -91,7 +91,7 @@ async function validateBridgeConfig(value: unknown): Promise<BridgeConfig> {
         llm_summary: z.boolean(),
       }),
       policy: z.object({
-        schema_version: z.literal("3.0"),
+        schema_version: z.literal("1.0"),
         remote_sync: z.object({
           enabled: z.boolean(),
           allowed_agents: z.array(z.string().min(1)),
@@ -172,7 +172,7 @@ function validateBridgeConfigManually(value: unknown): BridgeConfig {
     isValidPolicy(asRecord(record?.policy));
 
   if (!valid) {
-    throw new Error("Invalid bridge config: expected V1 linux-wsl config schema");
+    throw new Error("Invalid bridge config: expected Agent Context Bridge 1.0 linux-wsl config schema");
   }
 
   return record as unknown as BridgeConfig;
@@ -246,7 +246,7 @@ function isValidPolicy(policy: Record<string, unknown> | undefined): boolean {
   const rawAccess = asRecord(policy?.raw_access);
   const collaboration = asRecord(policy?.collaboration);
   return (
-    policy?.schema_version === "3.0" &&
+    policy?.schema_version === "1.0" &&
     typeof remoteSync?.enabled === "boolean" &&
     Array.isArray(remoteSync.allowed_agents) &&
     typeof nativeMutation?.enabled === "boolean" &&

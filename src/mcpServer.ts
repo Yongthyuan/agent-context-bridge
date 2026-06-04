@@ -96,7 +96,7 @@ export async function handleMcpRequest(request: JsonRpcRequest, context: McpCont
         capabilities: { tools: {} },
         serverInfo: {
           name: "agent-context-bridge",
-          version: "0.1.0",
+          version: "1.0.0",
         },
       });
     }
@@ -170,7 +170,7 @@ export function toolDefinitions() {
       next_actions: { type: "array", items: { type: "string" } },
       raw_ref: { type: "string" },
     }),
-    tool("bridge_list_agents", "List built-in V2 agent definitions and aliases.", {}),
+    tool("bridge_list_agents", "List built-in agent definitions and aliases.", {}),
     tool("bridge_get_timeline", "Return bounded normalized timeline entries with raw refs.", {
       agent: { type: "string", enum: ["claude", "codex", "gemini", "opencode", "cursor", "aider"] },
       sessionId: { type: "string" },
@@ -199,8 +199,8 @@ export function toolDefinitions() {
       format: { type: "string", enum: ["markdown", "json"] },
       output: { type: "string" },
     }),
-    tool("bridge_get_protocol_descriptor", "Return the V3 Agent Context Compatibility Protocol descriptor.", {}),
-    tool("bridge_negotiate_protocol", "Negotiate V3 compatibility between two agents.", {
+    tool("bridge_get_protocol_descriptor", "Return the Agent Context Compatibility Protocol descriptor.", {}),
+    tool("bridge_negotiate_protocol", "Negotiate compatibility between two agents.", {
       from: { type: "string", enum: ["claude", "codex", "gemini", "opencode", "cursor", "aider"] },
       to: { type: "string", enum: ["claude", "codex", "gemini", "opencode", "cursor", "aider"] },
     }),
@@ -208,14 +208,14 @@ export function toolDefinitions() {
       from: { type: "string", enum: ["claude", "codex", "gemini", "opencode", "cursor", "aider"] },
       to: { type: "string", enum: ["claude", "codex", "gemini", "opencode", "cursor", "aider"] },
     }),
-    tool("bridge_check_policy", "Evaluate a V3 local policy action.", {
+    tool("bridge_check_policy", "Evaluate a local policy action.", {
       action: { type: "string", enum: ["remote.push", "remote.pull", "native.write", "raw.full", "raw.excerpt", "collab.turn"] },
       agent: { type: "string", enum: ["claude", "codex", "gemini", "opencode", "cursor", "aider"] },
       rawChars: { type: "number" },
     }),
-    tool("bridge_get_team_audit", "Audit the V3 hash-chained team ledger.", {}),
-    tool("bridge_get_remote_status", "Return V3 encrypted remote sync status.", {}),
-    tool("bridge_get_collab_status", "Return V3 collaboration session status.", {}),
+    tool("bridge_get_team_audit", "Audit the hash-chained team ledger.", {}),
+    tool("bridge_get_remote_status", "Return encrypted remote sync status.", {}),
+    tool("bridge_get_collab_status", "Return collaboration session status.", {}),
   ];
 }
 

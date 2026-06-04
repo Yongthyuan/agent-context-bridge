@@ -22,8 +22,8 @@ test("encrypted remote push and pull round trip without plaintext leakage", asyn
     remote_sync: { enabled: true, allowed_agents: ["codex"] },
   });
   const payload = {
-    schema_version: "3.0",
-    summary: "Sensitive V3 summary",
+    schema_version: "1.0",
+    summary: "Sensitive coordination summary",
     ledger_events: [{ event_id: "ledger_1", summary: "Sensitive ledger event" }],
   };
 
@@ -44,8 +44,8 @@ test("encrypted remote push and pull round trip without plaintext leakage", asyn
     agent: "codex",
   });
 
-  assert.equal(encrypted.includes("Sensitive V3 summary"), false);
-  assert.equal(pulled.payload.summary, "Sensitive V3 summary");
+  assert.equal(encrypted.includes("Sensitive coordination summary"), false);
+  assert.equal(pulled.payload.summary, "Sensitive coordination summary");
 
   process.env.BRIDGE_TEST_SYNC_KEY = "wrong-key";
   await assert.rejects(

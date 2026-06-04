@@ -8,6 +8,6 @@ export async function installHookFallback(agent: AgentId, _project: ProjectIdent
     hook_coverage: "partial",
     fallback: "session_parser",
     events: ["SessionStart", "PostToolUse", "PreCompact", "PostCompact", "Stop"],
-    explanation: "Native hook installation is not enabled in V1 runtime; session parser fallback is active.",
+    explanation: "Native hook installation is not enabled; session parser fallback is active.",
   };
 }

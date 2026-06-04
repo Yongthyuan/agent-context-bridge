@@ -13,7 +13,7 @@ export interface PolicyDecision {
 
 export function defaultPolicy(): BridgePolicy {
   return {
-    schema_version: "3.0",
+    schema_version: "1.0",
     remote_sync: {
       enabled: false,
       allowed_agents: [],

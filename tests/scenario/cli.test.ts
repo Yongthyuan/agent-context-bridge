@@ -18,7 +18,7 @@ test("CLI lists both Claude and Codex sessions with source prefixes", async () =
   assert.match(stdout, /\[Codex\] Implement packet rendering\./);
 });
 
-test("CLI lists built-in V2 agents with aliases and default roots", async () => {
+test("CLI lists built-in agents with aliases and default roots", async () => {
   const fixture = await createCliFixture();
   const { stdout } = await runBridge(["agents", "list"], fixture);
 
@@ -144,35 +144,35 @@ test("CLI search returns bounded raw-ref-linked matches", async () => {
 test("CLI registry marketplace lists validates and installs local packs", async () => {
   const fixture = await createCliFixture();
   const available = await runBridge(["registry", "list", "--available"], fixture);
-  const validation = await runBridge(["registry", "validate", "--pack", "v2-gemini"], fixture);
-  const install = await runBridge(["registry", "install", "v2-gemini"], fixture);
+  const validation = await runBridge(["registry", "validate", "--pack", "gemini-cli"], fixture);
+  const install = await runBridge(["registry", "install", "gemini-cli"], fixture);
 
-  assert.match(available.stdout, /v2-gemini/);
+  assert.match(available.stdout, /gemini-cli/);
   assert.match(validation.stdout, /valid/);
-  assert.match(install.stdout, /Installed v2-gemini/);
-  assert.match(install.stdout, /\.agent-bridge\/registry\/packs\/v2-gemini\.json/);
+  assert.match(install.stdout, /Installed gemini-cli/);
+  assert.match(install.stdout, /\.agent-bridge\/registry\/packs\/gemini-cli\.json/);
 });
 
-test("CLI exposes V3 protocol policy team remote and collaboration commands", async () => {
+test("CLI exposes protocol policy team remote and collaboration commands", async () => {
   const fixture = await createCliFixture();
 
   const protocol = await runBridge(["protocol", "inspect"], fixture);
   const negotiation = await runBridge(["protocol", "negotiate", "--from", "codex", "--to", "claude"], fixture);
   const registry = await runBridge(["registry", "negotiate", "--from", "codex", "--to", "claude"], fixture);
   const policy = await runBridge(["policy", "check", "remote.push", "--agent", "codex"], fixture);
-  const teamAppend = await runBridge(["team", "append", "--actor", "developer", "--agent", "codex", "--summary", "Implemented V3"], fixture);
+  const teamAppend = await runBridge(["team", "append", "--actor", "developer", "--agent", "codex", "--summary", "Implemented coordination"], fixture);
   const teamAudit = await runBridge(["team", "audit"], fixture);
   const remote = await runBridge(["remote", "status"], fixture);
   await runBridge(["collab", "start", "--agents", "codex,claude", "--mode", "single_driver"], fixture);
   const collabTurn = await runBridge(["collab", "turn", "--owner", "claude", "--phase", "review"], fixture);
   const collabStatus = await runBridge(["collab", "status"], fixture);
 
-  assert.match(protocol.stdout, /Protocol version: 3\.0/);
+  assert.match(protocol.stdout, /Protocol version: 1\.0/);
   assert.match(protocol.stdout, /remote\.encrypted_bundle/);
   assert.match(negotiation.stdout, /Negotiation: codex -> claude_code/);
   assert.match(negotiation.stdout, /Shared ops:/);
   assert.match(registry.stdout, /Registry negotiation: codex -> claude_code/);
-  assert.match(registry.stdout, /v3-protocol/);
+  assert.match(registry.stdout, /protocol-core/);
   assert.match(policy.stdout, /denied/i);
   assert.match(teamAppend.stdout, /Team ledger entry:/);
   assert.match(teamAudit.stdout, /Team ledger audit: valid/);

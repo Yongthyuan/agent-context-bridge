@@ -6,7 +6,7 @@ import { test } from "node:test";
 
 import { startUiServer } from "../../src/ui/server.ts";
 
-test("UI server serves the workbench shell and V2 JSON endpoints", async () => {
+test("UI server serves the workbench shell and JSON endpoints", async () => {
   const context = await createUiFixture();
   const ui = await startUiServer(context, { host: "127.0.0.1", port: 0 });
   try {
@@ -31,10 +31,10 @@ test("UI server serves the workbench shell and V2 JSON endpoints", async () => {
     assert.equal(sync.hook_coverage, "partial");
 
     const packs = await json(`${ui.url}/api/registry/packs`);
-    assert.ok(packs.packs.some((pack: { id: string }) => pack.id === "v2-gemini"));
+    assert.ok(packs.packs.some((pack: { id: string }) => pack.id === "gemini-cli"));
 
     const protocol = await json(`${ui.url}/api/protocol`);
-    assert.equal(protocol.protocol_version, "3.0");
+    assert.equal(protocol.protocol_version, "1.0");
 
     const policy = await json(`${ui.url}/api/policy/check?action=remote.push&agent=codex`);
     assert.equal(policy.allowed, false);
@@ -46,7 +46,7 @@ test("UI server serves the workbench shell and V2 JSON endpoints", async () => {
     assert.equal(remote.enabled, false);
 
     const collab = await json(`${ui.url}/api/collab/status`);
-    assert.equal(collab.schema_version, "3.0");
+    assert.equal(collab.schema_version, "1.0");
   } finally {
     await ui.close();
   }

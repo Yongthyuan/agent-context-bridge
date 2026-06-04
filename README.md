@@ -1,34 +1,115 @@
 # Agent Context Bridge
 
-Local-first context bridge for coding agent sessions. V1 focused on Claude Code and Codex handoff packets. V2 extends that core into a multi-agent workbench with Gemini CLI, opencode, Cursor, and Aider adapters, event timeline/search, local registry packs, hook planning, project memory export, a small browser UI, and MCP tools.
+Agent Context Bridge is a local-first bridge for moving useful context between coding agents. It indexes nearby agent sessions, normalizes them into a shared event model, and creates concise handoff packets that another agent can continue from without pasting full raw transcripts.
 
-V3 adds a local Agent Context Compatibility Protocol layer: protocol descriptors, agent/registry negotiation, a default-deny policy engine, hash-chained team ledger, encrypted local-directory sync bundles, and multi-agent collaboration sessions. It still does not claim native lossless resume between agents.
+It is designed to extend CC Switch as an installable Skill + MCP server. CC Switch keeps switching agents; Agent Context Bridge adds session discovery, evidence-backed handoff packets, timeline/search, policy checks, and local audit/sync helpers.
 
-The project is Linux/WSL-first. In this workspace, run verification through the WSL conda environment:
+## What It Does
 
-```bash
-node --test tests/**/*.test.ts
-node node_modules/typescript/bin/tsc --noEmit
+- Detects Claude Code, Codex, Gemini CLI, opencode, Cursor, and Aider session files.
+- Builds a normalized project timeline with raw evidence references.
+- Creates target-specific continuation prompts for agent handoff.
+- Exposes the same bridge through CLI commands, MCP tools, and a small local browser UI.
+- Provides CC Switch deep links for one-click Skill and MCP installation.
+- Keeps runtime state under the current project in `.agent-bridge/`.
+- Defaults to local-only behavior and does not mutate native agent history.
+
+## Install With CC Switch
+
+Host this repository on GitHub Pages, then open:
+
+```text
+https://<owner>.github.io/agent-context-bridge/cc-switch/install.html
 ```
 
-Do not use Windows Anaconda, Windows npm, or Windows global packages for this project.
+The install page generates two CC Switch deep links:
 
-## Commands
+- Skill import: installs the bridge usage instructions.
+- MCP import: adds the bridge MCP server command.
 
-V1 commands remain available:
+The MCP template runs:
+
+```bash
+npx -y github:<owner>/agent-context-bridge bridge-mcp
+```
+
+Users only need Node.js `>=24` and access to the GitHub repository.
+
+The install pack lives in:
+
+```text
+skills/agent-context-bridge/SKILL.md
+mcp/cc-switch.mcp.json
+cc-switch/install.html
+cc-switch/README.md
+```
+
+## Manual Setup
+
+Install directly from GitHub:
+
+```bash
+npm install -g github:<owner>/agent-context-bridge
+```
+
+Then initialize bridge storage in a project:
 
 ```bash
 bridge detect
-bridge list [--all] [--agent claude|codex|gemini|opencode|cursor|aider]
-bridge open <agent>:<session-id> [--target claude|codex|gemini|opencode|cursor|aider]
+```
+
+This creates `.agent-bridge/` and writes default registry mappings. The first run is intentionally lightweight: it scans known session roots, creates local state, and does not copy full native histories.
+
+## Quick Start
+
+List known agents and sessions:
+
+```bash
+bridge agents list
+bridge list --all
+```
+
+Create a handoff packet:
+
+```bash
+bridge handoff --from codex --to claude --latest
+```
+
+Search recent normalized events:
+
+```bash
+bridge timeline --limit 20
+bridge search "failing test" --limit 10
+```
+
+Use the CC Switch compatibility layer:
+
+```bash
+bridge cc-switch manifest
+bridge cc-switch sessions --target claude
+bridge cc-switch handoff --session codex:<session-id> --target claude
+```
+
+Start the local UI:
+
+```bash
+bridge ui start --host 127.0.0.1 --port 0
+```
+
+## Command Groups
+
+Core handoff:
+
+```bash
+bridge detect
+bridge list [--all] [--agent <agent>]
+bridge open <agent>:<session-id> [--target <agent>]
 bridge handoff --from <agent> --to <agent> [--latest|--session <id>]
 bridge raw <agent>:<id> [--around <text>] [--tool <name>] [--since-compact]
-bridge sync start|stop|status
-bridge phase set <planning|implementation|verification|review> --owner <agent>
 bridge doctor
 ```
 
-V2 commands:
+Workbench:
 
 ```bash
 bridge agents list
@@ -45,7 +126,7 @@ bridge memory export [--format markdown|json] [--output <path>]
 bridge ui start [--host 127.0.0.1] [--port 0|<port>]
 ```
 
-V3 commands:
+Coordination and policy:
 
 ```bash
 bridge protocol inspect
@@ -63,43 +144,26 @@ bridge collab status
 bridge collab turn --owner <agent> --phase <phase> [--actor <agent>] [--summary <text>]
 ```
 
-CC Switch integration commands:
-
-```bash
-bridge cc-switch manifest
-bridge cc-switch sessions [--target <agent>]
-bridge cc-switch handoff --session <agent>:<session-id> --target <agent>
-```
-
-The CC Switch integration is a low-coupling context handoff layer. It exports a local MCP install manifest and a session index that CC Switch can consume, but it does not write `~/.cc-switch/cc-switch.db` or mutate CC Switch settings. The handoff command writes a bridge packet under `.agent-bridge/packets/` and returns JSON with the continuation prompt and raw evidence refs.
-
-To distribute this repository as a CC Switch installable enhancement:
-
-1. Open `https://OWNER.github.io/agent-context-bridge/cc-switch/install.html`.
-2. Confirm the repository slug `OWNER/agent-context-bridge`.
-3. Confirm the target apps, usually `claude,codex`.
-4. Use the generated Skill and MCP deep links in CC Switch.
-
-The install pack files are:
-
-```text
-skills/agent-context-bridge/SKILL.md
-mcp/cc-switch.mcp.json
-cc-switch/install.html
-cc-switch/README.md
-```
-
-The default MCP template uses `npx -y github:OWNER/agent-context-bridge bridge-mcp`, so users only need Node.js `>=24` and access to the public GitHub repository.
-
-Agent aliases:
+Supported agent aliases:
 
 ```text
 claude, claude_code, codex, gemini, gemini_cli, opencode, cursor, aider
 ```
 
-## MCP
+Built-in registry packs:
 
-MCP server entrypoint:
+```text
+core
+gemini-cli
+opencode
+cursor
+aider
+protocol-core
+```
+
+## MCP Tools
+
+Run the MCP server with:
 
 ```bash
 bridge-mcp
@@ -134,9 +198,9 @@ bridge_cc_switch_sessions
 bridge_cc_switch_handoff
 ```
 
-MCP responses are concise by default and return raw refs rather than full transcripts. Raw transcript excerpts are only returned through `bridge_get_raw_excerpt`.
+MCP responses are concise by default. Raw transcripts are exposed only through bounded raw excerpt tools.
 
-## Storage
+## Storage And Safety
 
 Runtime state is project-local:
 
@@ -159,60 +223,30 @@ Runtime state is project-local:
     session.json
 ```
 
-`bridge detect` initializes core storage and writes `registry/default-mappings.json`. Registry packs install under `.agent-bridge/registry/packs/`. Memory exports write to `.agent-bridge/exports/`.
+Native agent session stores are not modified by default. Hook commands are guarded: status and plan are non-mutating, and install/uninstall require `--yes`. Current hook installation writes only project-local hook manifests under `.agent-bridge/hooks/`.
 
-Native agent history is not modified by default. Hook commands are guarded: status and plan are non-mutating, and install/uninstall require `--yes`. Current hook installation writes only project-local hook manifests under `.agent-bridge/hooks/`.
-
-V3 keeps the same default-deny posture. Remote sync is disabled in policy by default, and push/pull require an explicitly enabled policy, a key environment variable, an explicit local directory or bundle path, and `--yes`. Encrypted bundles use Node built-in AES-256-GCM and do not store plaintext payloads. Native mutation remains disabled by default.
-
-## V2 Features
-
-- Agent registry and adapter registry for Claude Code, Codex, Gemini CLI, opencode, Cursor, and Aider.
-- Conservative session parsers that preserve unknown records as narrative `assistant.message` events with raw refs.
-- Timeline and search APIs over normalized events.
-- Renderer registry for target-specific continuation prompts, plus Markdown fallback.
-- Local registry marketplace packs: `core-v1`, `v2-gemini`, `v2-opencode`, `v2-cursor`, and `v2-aider`.
-- Project memory export to Markdown or JSON without full raw transcript injection.
-- Native Node HTTP browser UI backed by the same CLI/MCP services.
-
-## V3 Features
-
-- Protocol descriptor with version `3.0`, built-in agent descriptors, canonical event operation list, and V3 capability names.
-- Agent negotiation reports shared canonical operations, mapped tools, unmapped gaps, and confidence.
-- Registry negotiation supports V3 metadata through `registry_version` and `compatible_protocols` while keeping V1/V2 packs loadable.
-- Policy engine controls `remote.push`, `remote.pull`, `native.write`, raw transcript exposure, and collaboration turns.
-- Team ledger writes `.agent-bridge/team-ledger.jsonl` as a hash chain and detects tampering through `bridge team audit`.
-- Remote sync writes encrypted `*.bundle.json` files only to an explicit local directory and reads them only with the correct key env.
-- Collaboration state is stored under `.agent-bridge/collab/session.json` and tracks participants, mode, owner, phase, turns, and warnings.
-- UI exposes V3 protocol, policy, team audit, remote status, and collaboration status through JSON endpoints and the workbench sidebar.
-- CC Switch compatibility exports a local MCP manifest, CC Switch-style session index, and selected-session handoff entrypoint while leaving CC Switch's database untouched.
+Remote sync is disabled by policy by default. Push/pull require an enabled policy, a key environment variable, an explicit local directory or bundle path, and `--yes`. Encrypted bundles use Node built-in AES-256-GCM and do not store plaintext payloads.
 
 ## Development
 
-The package is TypeScript ESM on Node.js >=24. Dependencies are project-local. The primary verification commands in this WSL workspace are:
+This is a TypeScript ESM project for Node.js `>=24`.
+
+In this WSL workspace, run verification through the local conda environment:
 
 ```bash
 node --test tests/**/*.test.ts
 node node_modules/typescript/bin/tsc --noEmit
 ```
 
-Representative CLI checks:
+Common scripts:
 
 ```bash
-node src/cli.ts agents list
-node src/cli.ts timeline --limit 5
-node src/cli.ts search test --limit 5
-node src/cli.ts registry list --available
-node src/cli.ts protocol inspect
-node src/cli.ts protocol negotiate --from codex --to claude
-node src/cli.ts registry negotiate --from codex --to claude
-node src/cli.ts policy check remote.push --agent codex
-node src/cli.ts team audit
-node src/cli.ts remote status
-node src/cli.ts collab status
-node src/cli.ts hooks status
-node src/cli.ts memory export --format markdown
-node src/cli.ts doctor
+npm test
+npm run test:unit
+npm run test:scenario
+npm run typecheck
+npm run dev -- agents list
+npm run mcp:dev
 ```
 
-The test suite covers config, project identity, session detection, Claude/Codex/V2 adapters, registry mapping and packs, V3 protocol negotiation, policy decisions, encrypted remote sync, team ledger audit, collaboration sessions, packet rendering, raw excerpts, ledger/sync behavior, timeline/search, hook manager, project memory export, UI server endpoints, CLI scenarios, MCP facade functions, and the MCP stdio JSON-RPC entrypoint.
+Do not commit `.agent-bridge/`, raw transcripts, remote sync bundles, keys, logs, or generated exports.

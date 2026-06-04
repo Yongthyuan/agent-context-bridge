@@ -3,7 +3,7 @@ import { test } from "node:test";
 
 import { createDefaultRegistry } from "../../src/registry.ts";
 
-test("maps V1 Claude and Codex capabilities with equivalence and replayability", () => {
+test("maps Claude and Codex capabilities with equivalence and replayability", () => {
   const registry = createDefaultRegistry();
 
   assert.deepEqual(registry.findMapping("claude_code", "Bash", "codex"), {

@@ -1,9 +1,9 @@
 import { builtInAgentDefinitions } from "../agents/agentRegistry.ts";
 import type { AgentId, CanonicalOp } from "../types.ts";
 
-export const PROTOCOL_VERSION = "3.0" as const;
+export const PROTOCOL_VERSION = "1.0" as const;
 
-export const V3_CAPABILITIES = [
+export const BRIDGE_CAPABILITIES = [
   "protocol.descriptor",
   "registry.version_negotiation",
   "policy.local_engine",
@@ -72,7 +72,7 @@ export function buildProtocolDescriptor(): ProtocolDescriptor {
       storage: "project-local",
       platform: "linux-wsl",
     },
-    capabilities: [...V3_CAPABILITIES],
+    capabilities: [...BRIDGE_CAPABILITIES],
     canonical_event_schema: {
       schema_version: "1.0",
       operations: [...CANONICAL_OPS],
@@ -85,7 +85,7 @@ export function buildProtocolDescriptor(): ProtocolDescriptor {
       adapter_abi: ["detectSessions", "parseSession", "renderPacket", "installHooks", "createStub"],
     })),
     registry: {
-      supported_versions: ["1.0", "2.0", "3.0"],
+      supported_versions: [PROTOCOL_VERSION],
       negotiation: "local-pack-intersection",
     },
     remote_sync: {

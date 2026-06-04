@@ -28,7 +28,7 @@ test("MCP server responds to initialize with tool capabilities", async () => {
   assert.deepEqual(response?.result.capabilities, { tools: {} });
 });
 
-test("MCP server lists bridge V1 and V2 tools with input schemas", async () => {
+test("MCP server lists bridge tools with input schemas", async () => {
   const response = await handleMcpRequest(
     {
       jsonrpc: "2.0",
@@ -92,12 +92,12 @@ test("MCP server exposes cc-switch session index JSON", async () => {
   assert.match(response?.result.content[0].text, /"handoffCommand": "bridge cc-switch handoff/);
 });
 
-test("MCP server calls V2 bridge tools and returns concise JSON", async () => {
+test("MCP server calls agent bridge tools and returns concise JSON", async () => {
   const context = await createMcpFixture();
   const response = await handleMcpRequest(
     {
       jsonrpc: "2.0",
-      id: "v2",
+      id: "agents",
       method: "tools/call",
       params: {
         name: "bridge_search_events",
@@ -111,17 +111,17 @@ test("MCP server calls V2 bridge tools and returns concise JSON", async () => {
     context,
   );
 
-  assert.equal(response?.id, "v2");
+  assert.equal(response?.id, "agents");
   assert.match(response?.result.content[0].text, /npm test/);
   assert.doesNotMatch(response?.result.content[0].text, /old_string/);
 });
 
-test("MCP server calls V3 bridge tools and returns concise JSON", async () => {
+test("MCP server calls coordination bridge tools and returns concise JSON", async () => {
   const context = await createMcpFixture();
   const response = await handleMcpRequest(
     {
       jsonrpc: "2.0",
-      id: "v3",
+      id: "coordination",
       method: "tools/call",
       params: {
         name: "bridge_negotiate_protocol",
@@ -134,8 +134,8 @@ test("MCP server calls V3 bridge tools and returns concise JSON", async () => {
     context,
   );
 
-  assert.equal(response?.id, "v3");
-  assert.match(response?.result.content[0].text, /"protocol_version": "3.0"/);
+  assert.equal(response?.id, "coordination");
+  assert.match(response?.result.content[0].text, /"protocol_version": "1.0"/);
   assert.match(response?.result.content[0].text, /"target_agent": "claude_code"/);
 });
 

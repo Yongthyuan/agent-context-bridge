@@ -49,12 +49,12 @@ test("rejects non Linux/WSL platform mode", async () => {
 
   await assert.rejects(
     () => loadBridgeConfig({ projectRoot: dir, homeDir: "/home/user" }),
-    /V1 only supports platform "linux-wsl"/,
+    /Agent Context Bridge only supports platform "linux-wsl"/,
   );
 });
 
-test("loads V1 config files and fills V2 defaults in memory", async () => {
-  const dir = await mkdtemp(path.join(tmpdir(), "bridge-v1-config-"));
+test("loads config files and fills defaults in memory", async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), "bridge-config-"));
   await mkdir(path.join(dir, ".agent-bridge"), { recursive: true });
   await writeFile(
     path.join(dir, ".agent-bridge", "config.json"),

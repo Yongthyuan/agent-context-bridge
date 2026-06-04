@@ -58,7 +58,7 @@ export async function pushEncryptedBundle(input: PushEncryptedBundleInput): Prom
   const bundleId = `bundle_${Date.now().toString(36)}_${Math.random().toString(16).slice(2, 10)}`;
   const encrypted = encryptJson(
     {
-      schema_version: "3.0",
+      schema_version: "1.0",
       created_at: new Date().toISOString(),
       project_root: input.projectRoot,
       agent: input.agent,

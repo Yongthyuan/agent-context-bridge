@@ -12,13 +12,13 @@ test("team ledger appends hash chained JSONL entries and audits valid chains", a
   const first = await appendTeamLedgerEntry(projectRoot, {
     actor: "developer",
     agent: "codex",
-    summary: "Started V3",
+    summary: "Started coordination",
     files: ["src/protocol/schema.ts"],
   });
   const second = await appendTeamLedgerEntry(projectRoot, {
     actor: "reviewer",
     agent: "claude_code",
-    summary: "Reviewed V3",
+    summary: "Reviewed coordination",
     files: [],
   });
   const audit = await auditTeamLedger(projectRoot);

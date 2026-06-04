@@ -36,7 +36,7 @@ async function refresh() {
   ]);
   renderList("agents", agents.agents, (agent) => `${agent.displayPrefix} ${agent.displayName}`);
   renderList("packs", packs.packs, (pack) => `${pack.id} - ${pack.display_name}`);
-  renderList("v3", [
+  renderList("status", [
     `protocol ${protocol.protocol_version}`,
     `remote.push ${policy.allowed ? "allowed" : "denied"}`,
     `team ledger ${team.valid ? "valid" : "invalid"} (${team.entries} entries)`,

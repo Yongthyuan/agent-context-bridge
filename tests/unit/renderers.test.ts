@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { renderContinuationPrompt } from "../../src/renderers/rendererRegistry.ts";
 import type { CapabilityMapping, NormalizedEvent, TargetAgentId } from "../../src/types.ts";
 
-test("renders distinct continuation prompts for every V2 target agent", () => {
+test("renders distinct continuation prompts for every target agent", () => {
   const prompts = new Map<TargetAgentId, string>();
 
   for (const target of ["codex", "claude_code", "gemini_cli", "opencode", "cursor", "aider", "markdown"] as TargetAgentId[]) {
@@ -65,4 +65,3 @@ const unmappedTools: CapabilityMapping[] = [
     explanation: "Preserve as evidence.",
   },
 ];
-

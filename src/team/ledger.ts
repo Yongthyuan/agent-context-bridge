@@ -12,7 +12,7 @@ export interface TeamLedgerEntryInput {
 }
 
 export interface TeamLedgerEntry extends TeamLedgerEntryInput {
-  schema_version: "3.0";
+  schema_version: "1.0";
   entry_id: string;
   timestamp: string;
   previous_hash: string;
@@ -30,7 +30,7 @@ export interface TeamLedgerAudit {
 export async function appendTeamLedgerEntry(projectRoot: string, input: TeamLedgerEntryInput): Promise<TeamLedgerEntry> {
   const previousHash = await latestEntryHash(projectRoot);
   const unsigned = {
-    schema_version: "3.0" as const,
+    schema_version: "1.0" as const,
     entry_id: `team_${Date.now().toString(36)}_${Math.random().toString(16).slice(2, 10)}`,
     timestamp: new Date().toISOString(),
     previous_hash: previousHash,

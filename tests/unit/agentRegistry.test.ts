@@ -8,7 +8,7 @@ import {
   resolveAgentAlias,
 } from "../../src/agents/agentRegistry.ts";
 
-test("resolves V2 agent aliases to built-in agent definitions", () => {
+test("resolves agent aliases to built-in agent definitions", () => {
   assert.equal(resolveAgentAlias("claude").id, "claude_code");
   assert.equal(resolveAgentAlias("claude_code").id, "claude_code");
   assert.equal(resolveAgentAlias("codex").id, "codex");
@@ -20,7 +20,7 @@ test("resolves V2 agent aliases to built-in agent definitions", () => {
   assert.throws(() => resolveAgentAlias("unknown-agent"), /Unknown agent/);
 });
 
-test("lists all built-in V2 agents with display metadata and default roots", () => {
+test("lists all built-in agents with display metadata and default roots", () => {
   const agents = builtInAgentDefinitions();
   assert.deepEqual(
     agents.map((agent) => agent.id),
@@ -36,4 +36,3 @@ test("lists all built-in V2 agents with display metadata and default roots", () 
   assert.equal(cliAgentAlias("gemini_cli"), "gemini");
   assert.equal(displayPrefix("aider"), "[Aider]");
 });
-

@@ -14,10 +14,10 @@ import {
 import { loadRegistry } from "../../src/registry.ts";
 import { ensureBridgeStorage } from "../../src/storage.ts";
 
-test("lists V2 built-in registry packs", () => {
+test("lists built-in registry packs", () => {
   assert.deepEqual(
     listBuiltInRegistryPacks().map((pack) => pack.id),
-    ["core-v1", "v2-gemini", "v2-opencode", "v2-cursor", "v2-aider", "v3-protocol"],
+    ["core", "gemini-cli", "opencode", "cursor", "aider", "protocol-core"],
   );
 });
 
@@ -73,12 +73,12 @@ test("installs a built-in pack into project-local registry packs and loadRegistr
   const projectRoot = await mkdtemp(path.join(tmpdir(), "bridge-pack-install-"));
   await ensureBridgeStorage(projectRoot, { homeDir: "/home/user" });
 
-  const result = await installRegistryPack(projectRoot, "v2-gemini");
+  const result = await installRegistryPack(projectRoot, "gemini-cli");
   const installed = JSON.parse(await readFile(result.path, "utf8"));
   const registry = await loadRegistry(projectRoot);
 
-  assert.equal(result.pack.id, "v2-gemini");
-  assert.equal(installed.id, "v2-gemini");
+  assert.equal(result.pack.id, "gemini-cli");
+  assert.equal(installed.id, "gemini-cli");
   assert.equal(registry.findMapping("claude_code", "Bash", "gemini_cli")?.target_equivalent, "run_shell_command");
 });
 
@@ -94,8 +94,8 @@ test("validates registry pack files from disk", async () => {
   assert.ok(result.errors.some((error) => error.includes("display_name")));
 });
 
-test("V3 registry packs declare compatibility and negotiate agent pairs", () => {
-  const pack = registryPackById("v3-protocol");
+test("registry packs declare compatibility and negotiate agent pairs", () => {
+  const pack = registryPackById("protocol-core");
   const validation = validateRegistryPack(pack);
   const report = negotiateRegistryPacks({
     packs: listBuiltInRegistryPacks(),
@@ -104,12 +104,12 @@ test("V3 registry packs declare compatibility and negotiate agent pairs", () => 
   });
 
   assert.equal(validation.valid, true);
-  assert.equal(pack.registry_version, "3.0");
-  assert.ok(pack.compatible_protocols?.includes("3.0"));
-  assert.equal(report.protocol_version, "3.0");
+  assert.equal(pack.registry_version, "1.0");
+  assert.ok(pack.compatible_protocols?.includes("1.0"));
+  assert.equal(report.protocol_version, "1.0");
   assert.equal(report.source_agent, "codex");
   assert.equal(report.target_agent, "claude_code");
-  assert.ok(report.compatible_packs.some((entry) => entry.id === "v3-protocol"));
+  assert.ok(report.compatible_packs.some((entry) => entry.id === "protocol-core"));
   assert.ok(report.mappings.some((mapping) => mapping.source_tool === "exec_command"));
 });
 

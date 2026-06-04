@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 
 export interface EncryptedPayload {
-  schema_version: "3.0";
+  schema_version: "1.0";
   algorithm: "aes-256-gcm";
   key_derivation: "sha256";
   iv: string;
@@ -17,7 +17,7 @@ export function encryptJson(payload: unknown, keyMaterial: string): EncryptedPay
   const ciphertext = Buffer.concat([cipher.update(plaintext), cipher.final()]);
 
   return {
-    schema_version: "3.0",
+    schema_version: "1.0",
     algorithm: "aes-256-gcm",
     key_derivation: "sha256",
     iv: iv.toString("base64"),

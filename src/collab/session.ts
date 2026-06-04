@@ -16,7 +16,7 @@ export interface CollabTurn {
 }
 
 export interface CollabSession {
-  schema_version: "3.0";
+  schema_version: "1.0";
   participants: AgentId[];
   mode: CollabMode;
   owner: AgentId;
@@ -43,7 +43,7 @@ export interface RecordCollabTurnInput {
 export async function startCollabSession(projectRoot: string, input: StartCollabSessionInput): Promise<CollabSession> {
   const now = new Date().toISOString();
   const session: CollabSession = {
-    schema_version: "3.0",
+    schema_version: "1.0",
     participants: uniqueAgents(input.participants),
     mode: input.mode,
     owner: input.owner,
@@ -66,7 +66,7 @@ export async function getCollabStatus(projectRoot: string): Promise<CollabSessio
 
   if (!contents.trim()) {
     return {
-      schema_version: "3.0",
+      schema_version: "1.0",
       participants: [],
       mode: "single_driver",
       owner: "codex",
