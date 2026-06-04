@@ -32,6 +32,7 @@ test("package metadata can be installed from a public GitHub repository", async 
   assert.ok(packageJson.files?.includes("ROADMAP.md"));
   assert.ok(packageJson.files?.includes("SECURITY.md"));
   assert.ok(packageJson.files?.includes("SUPPORT.md"));
+  assert.ok(packageJson.files?.includes(".editorconfig"));
   assert.ok(packageJson.files?.includes("docs"));
 });
 
