@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "agent-context-bridge": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:OWNER/agent-context-bridge",
+        "bridge-mcp"
+      ],
+      "env": {}
+    }
+  }
+}

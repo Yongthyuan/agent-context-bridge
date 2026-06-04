@@ -1,0 +1,6 @@
+{"timestamp":"2026-05-26T08:00:00.000Z","type":"session_start","cwd":"/workspace/agent-context-bridge","title":"Gemini investigate tests"}
+{"timestamp":"2026-05-26T08:00:01.000Z","role":"user","content":"Use Gemini to inspect the failing tests."}
+{"timestamp":"2026-05-26T08:00:02.000Z","role":"assistant","content":"I will run the test command first."}
+{"timestamp":"2026-05-26T08:00:03.000Z","type":"tool_call","tool":"run_shell_command","input":{"command":"npm test"}}
+{"timestamp":"2026-05-26T08:00:04.000Z","type":"context_compact","summary":"Gemini compacted earlier terminal output."}
+{"timestamp":"2026-05-26T08:00:05.000Z","type":"unexpected_gemini_record","payload":{"value":42}}

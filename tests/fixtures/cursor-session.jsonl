@@ -1,0 +1,6 @@
+{"timestamp":"2026-05-26T10:00:00.000Z","kind":"session.start","workspace":"/workspace/agent-context-bridge","name":"Cursor UI work"}
+{"timestamp":"2026-05-26T10:00:01.000Z","kind":"message","role":"user","text":"Open the UI server file."}
+{"timestamp":"2026-05-26T10:00:02.000Z","kind":"message","role":"assistant","text":"I will inspect and edit the UI server."}
+{"timestamp":"2026-05-26T10:00:03.000Z","kind":"tool_call","tool":"read_file","args":{"file_path":"src/ui/server.ts"}}
+{"timestamp":"2026-05-26T10:00:04.000Z","kind":"tool_call","tool":"edit_file","args":{"file_path":"src/ui/server.ts"}}
+{"timestamp":"2026-05-26T10:00:05.000Z","kind":"compact","summary":"Cursor summarized old context."}

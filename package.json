@@ -1,0 +1,50 @@
+{
+  "name": "agent-context-bridge",
+  "version": "0.1.0",
+  "description": "Local-first context bridge and CC Switch installable handoff MCP integration.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "cc-switch",
+    "mcp",
+    "claude-code",
+    "codex",
+    "agent-context"
+  ],
+  "files": [
+    "src",
+    "skills",
+    "mcp",
+    "cc-switch",
+    "README.md",
+    "AGENTS.md",
+    "package.json"
+  ],
+  "bin": {
+    "bridge": "./src/cli.ts",
+    "bridge-mcp": "./src/mcpServer.ts"
+  },
+  "scripts": {
+    "test": "node --test tests/**/*.test.ts",
+    "test:unit": "node --test tests/unit/*.test.ts",
+    "test:scenario": "node --test tests/scenario/*.test.ts",
+    "test:vitest": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "dev": "tsx src/cli.ts",
+    "bridge": "node src/cli.ts",
+    "mcp": "node src/mcpServer.ts",
+    "mcp:dev": "tsx src/mcpServer.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0"
+  }
+}

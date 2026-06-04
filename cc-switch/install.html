@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agent Context Bridge CC Switch Installer</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.5;
+      }
+
+      body {
+        margin: 0;
+        padding: 32px;
+        max-width: 880px;
+      }
+
+      label,
+      input,
+      textarea,
+      button {
+        font: inherit;
+      }
+
+      label {
+        display: block;
+        margin: 18px 0 6px;
+        font-weight: 600;
+      }
+
+      input,
+      textarea {
+        box-sizing: border-box;
+        width: 100%;
+        border: 1px solid #8a8f98;
+        border-radius: 6px;
+        padding: 10px 12px;
+      }
+
+      textarea {
+        min-height: 96px;
+        font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+      }
+
+      button,
+      a.button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 36px;
+        border: 1px solid #3451b2;
+        border-radius: 6px;
+        padding: 0 12px;
+        background: #3451b2;
+        color: white;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 14px 0;
+      }
+
+      .note {
+        color: #59636e;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Agent Context Bridge CC Switch Installer</h1>
+    <p class="note">
+      Generate CC Switch deep links for this repository. Publish the repository first, then enter its GitHub
+      slug in the form below.
+    </p>
+
+    <label for="repo">GitHub repository</label>
+    <input id="repo" value="OWNER/agent-context-bridge" />
+
+    <label for="branch">Branch</label>
+    <input id="branch" value="main" />
+
+    <label for="apps">MCP target apps</label>
+    <input id="apps" value="claude,codex" />
+
+    <div class="row">
+      <button type="button" id="generate">Generate links</button>
+      <a class="button" id="skillLink" href="#">Import Skill</a>
+      <a class="button" id="mcpLink" href="#">Import MCP</a>
+    </div>
+
+    <label for="skillUrl">Skill deep link</label>
+    <textarea id="skillUrl" readonly></textarea>
+
+    <label for="mcpUrl">MCP deep link</label>
+    <textarea id="mcpUrl" readonly></textarea>
+
+    <label for="mcpConfig">MCP JSON config</label>
+    <textarea id="mcpConfig" readonly></textarea>
+
+    <script>
+      const repoInput = document.querySelector("#repo");
+      const branchInput = document.querySelector("#branch");
+      const appsInput = document.querySelector("#apps");
+      const skillLink = document.querySelector("#skillLink");
+      const mcpLink = document.querySelector("#mcpLink");
+      const skillUrl = document.querySelector("#skillUrl");
+      const mcpUrl = document.querySelector("#mcpUrl");
+      const mcpConfig = document.querySelector("#mcpConfig");
+
+      function inferRepository() {
+        const hostMatch = location.hostname.match(/^(.+)\.github\.io$/i);
+        const repoName = location.pathname.split("/").filter(Boolean)[0];
+        if (hostMatch && repoName) {
+          return `${hostMatch[1]}/${repoName}`;
+        }
+        return "OWNER/agent-context-bridge";
+      }
+
+      function encodeBase64Utf8(value) {
+        const bytes = new TextEncoder().encode(value);
+        let binary = "";
+        for (const byte of bytes) {
+          binary += String.fromCharCode(byte);
+        }
+        return btoa(binary);
+      }
+
+      function generate() {
+        const repo = repoInput.value.trim();
+        const branch = branchInput.value.trim() || "main";
+        const apps = appsInput.value.trim() || "claude,codex";
+        const packageRef = branch === "main" ? `github:${repo}` : `github:${repo}#${branch}`;
+        const config = {
+          mcpServers: {
+            "agent-context-bridge": {
+              command: "npx",
+              args: ["-y", packageRef, "bridge-mcp"],
+              env: {},
+            },
+          },
+        };
+
+        const skill = `ccswitch://v1/import?resource=skill&repo=${encodeURIComponent(repo)}&branch=${encodeURIComponent(branch)}&skills_path=skills&directory=agent-context-bridge`;
+        const mcp = `ccswitch://v1/import?resource=mcp&apps=${encodeURIComponent(apps)}&enabled=true&config=${encodeURIComponent(encodeBase64Utf8(JSON.stringify(config)))}`;
+
+        skillLink.href = skill;
+        mcpLink.href = mcp;
+        skillUrl.value = skill;
+        mcpUrl.value = mcp;
+        mcpConfig.value = JSON.stringify(config, null, 2);
+      }
+
+      document.querySelector("#generate").addEventListener("click", generate);
+      repoInput.addEventListener("input", generate);
+      branchInput.addEventListener("input", generate);
+      appsInput.addEventListener("input", generate);
+      repoInput.value = inferRepository();
+      generate();
+    </script>
+  </body>
+</html>

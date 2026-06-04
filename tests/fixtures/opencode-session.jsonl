@@ -1,0 +1,6 @@
+{"time":"2026-05-26T09:00:00.000Z","event":"session","cwd":"/workspace/agent-context-bridge","title":"opencode registry work"}
+{"time":"2026-05-26T09:00:01.000Z","role":"user","message":"Search the registry code."}
+{"time":"2026-05-26T09:00:02.000Z","role":"assistant","message":"I will search and patch the service."}
+{"time":"2026-05-26T09:00:03.000Z","type":"tool","name":"grep","args":{"pattern":"registry","path":"src"}}
+{"time":"2026-05-26T09:00:04.000Z","type":"tool","name":"edit","args":{"file_path":"src/service.ts"}}
+{"time":"2026-05-26T09:00:05.000Z","event":"odd_opencode_event","data":{"note":"preserve this"}}

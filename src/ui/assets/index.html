@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Agent Context Bridge</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+  </head>
+  <body>
+    <main id="app">
+      <header class="topbar">
+        <div>
+          <h1>Agent Context Bridge</h1>
+          <p>Local timeline, search, registry, hooks, and handoff evidence.</p>
+        </div>
+        <button id="refresh" type="button">Refresh</button>
+      </header>
+      <section class="layout">
+        <aside>
+          <h2>Agents</h2>
+          <div id="agents" class="list"></div>
+          <h2>Registry Packs</h2>
+          <div id="packs" class="list"></div>
+          <h2>V3 Status</h2>
+          <div id="v3" class="list"></div>
+        </aside>
+        <section class="workspace">
+          <div class="toolbar">
+            <input id="query" type="search" value="test" aria-label="Search query">
+            <button id="search" type="button">Search</button>
+          </div>
+          <h2>Sessions</h2>
+          <div id="sessions" class="list"></div>
+          <h2>Timeline</h2>
+          <div id="timeline" class="list"></div>
+          <h2>Search Results</h2>
+          <div id="results" class="list"></div>
+        </section>
+      </section>
+    </main>
+    <script src="/assets/app.js" type="module"></script>
+  </body>
+</html>

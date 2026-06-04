@@ -1,0 +1,9 @@
+{"timestamp":"2026-05-25T08:00:00.000Z","type":"user","message":{"role":"user","content":"Please fix the failing parser test."},"cwd":"/workspace/agent-context-bridge"}
+{"timestamp":"2026-05-25T08:00:03.000Z","type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"I will inspect the repo first."},{"type":"tool_use","id":"toolu_1","name":"Bash","input":{"command":"npm test","description":"Run tests"}}]}}
+{"timestamp":"2026-05-25T08:00:05.000Z","type":"assistant","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_2","name":"Read","input":{"file_path":"src/parser.ts"}}]}}
+{"timestamp":"2026-05-25T08:00:06.000Z","type":"assistant","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_3","name":"Edit","input":{"file_path":"src/parser.ts","old_string":"bad","new_string":"good"}}]}}
+{"timestamp":"2026-05-25T08:00:07.000Z","type":"assistant","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_4","name":"TodoWrite","input":{"todos":[{"content":"Fix parser","status":"in_progress"}]}}]}}
+{"timestamp":"2026-05-25T08:00:08.000Z","type":"assistant","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_5","name":"Task","input":{"description":"Review parser","prompt":"Check edge cases"}}]}}
+{"timestamp":"2026-05-25T08:00:09.000Z","type":"assistant","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_6","name":"mcp__browser__navigate","input":{"url":"http://localhost:3000"}}]}}
+{"timestamp":"2026-05-25T08:00:10.000Z","type":"assistant","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_7","name":"MysteryTool","input":{"value":42}}]}}
+{"timestamp":"2026-05-25T08:00:11.000Z","type":"system","summary":"Compacting conversation; previous raw details may be lost."}
