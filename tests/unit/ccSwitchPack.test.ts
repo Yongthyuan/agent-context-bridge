@@ -27,9 +27,12 @@ test("package metadata can be installed from a public GitHub repository", async 
   assert.ok(packageJson.files?.includes("cc-switch"));
   assert.ok(packageJson.files?.includes("LICENSE"));
   assert.ok(packageJson.files?.includes("CHANGELOG.md"));
+  assert.ok(packageJson.files?.includes("CODE_OF_CONDUCT.md"));
   assert.ok(packageJson.files?.includes("CONTRIBUTING.md"));
+  assert.ok(packageJson.files?.includes("ROADMAP.md"));
   assert.ok(packageJson.files?.includes("SECURITY.md"));
   assert.ok(packageJson.files?.includes("SUPPORT.md"));
+  assert.ok(packageJson.files?.includes("docs"));
 });
 
 test("cc-switch install pack includes skill, mcp template, deeplink page, and usage docs", async () => {

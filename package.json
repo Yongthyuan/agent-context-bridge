@@ -31,9 +31,12 @@
     "README.md",
     "LICENSE",
     "CHANGELOG.md",
+    "CODE_OF_CONDUCT.md",
     "CONTRIBUTING.md",
+    "ROADMAP.md",
     "SECURITY.md",
     "SUPPORT.md",
+    "docs",
     "package.json"
   ],
   "bin": {

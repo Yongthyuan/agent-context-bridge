@@ -254,6 +254,6 @@ node --test tests/**/*.test.ts
 node node_modules/typescript/bin/tsc --noEmit
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution workflow, [SECURITY.md](SECURITY.md) for vulnerability reporting, and [CHANGELOG.md](CHANGELOG.md) for release notes.
+See [ARCHITECTURE.md](docs/ARCHITECTURE.md) for the module layout, [ROADMAP.md](ROADMAP.md) for planned direction, [CONTRIBUTING.md](CONTRIBUTING.md) for contribution workflow, [SECURITY.md](SECURITY.md) for vulnerability reporting, and [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 Do not commit `.agent-bridge/`, raw transcripts, remote sync bundles, keys, logs, or generated exports.
